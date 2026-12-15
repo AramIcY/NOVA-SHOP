@@ -11,8 +11,8 @@ __pycache__/
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
-media/
-staticfiles/
+/media/
+/staticfiles/
 
 # Environment variables
 .env
@@ -30,7 +30,10 @@ ENV/
 
 # OS
 .DS_Store
+db.sqlite3-journal
+/media/
 Thumbs.db
+/staticfiles/
 
 # Testing and coverage
 .pytest_cache/
