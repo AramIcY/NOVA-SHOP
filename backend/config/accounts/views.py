@@ -43,7 +43,7 @@ class VerifyOTPView(APIView):
             return Response({'message': 'OTP not found'}, status=404)
         try:
             otp = OTP.objects.get(user=user)
-        except OTP.DoesNotExist:
+        except OTP is None:
             return Response({'message': 'OTP not found'}, status=404)
         if otp.is_used or otp.is_expired() or otp.code != code:
             return Response({'message': 'Invalid or expired OTP'}, status=400)
