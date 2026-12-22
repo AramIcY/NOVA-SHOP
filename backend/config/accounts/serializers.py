@@ -9,5 +9,5 @@ class verifyOTPSerializer(serializers.Serializer):
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'phone_number', 'is_active', 'is_staff']
+        fields = ['id', 'phone', 'is_active', 'is_staff']
         read_only_fields= fields

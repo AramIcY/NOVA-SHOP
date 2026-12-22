@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractUser 
+from django.conf import settings
 #from phonenumber_field.modelfields import PhoneNumberField
 # Create your models here.
 class UserManager(BaseUserManager):
@@ -10,7 +11,10 @@ class UserManager(BaseUserManager):
         extra_fields.setdefault('is_staff', False)
         extra_fields.setdefault('is_superuser', False)
         user = self.model(phone=phone, **extra_fields)
-        user.set_unusable_password(password)    
+        if password:
+            user.set_password(password)
+        else:
+            user.set_unusable_password()
         user.save(using=self._db)
         return user
     
@@ -54,7 +58,7 @@ class OTP(models.Model):
     def is_expired(self):
         from django.utils import timezone
         expiration_time = self.create_at + timezone.timedelta(minutes=5)
-        return(not self.is_used) and timezone.now() > expiration_time
+        return timezone.now() > expiration_time
 
     @staticmethod
     def generate_otp():
@@ -62,3 +66,25 @@ class OTP(models.Model):
         return str(random.randint(100000, 999999))
     def __str__(self):
         return f"OTP for {self.user.phone} - {self.code}"
+
+class UserProfile(models.Model):
+    class Gender(models.TextChoices):
+        MALE = "male", "Male"
+        FEMALE = "female", "Female"
+        OTHER = "other", "Other"
+        NOT_SPECIFIED = "not_specified", "Not Specified"
+    user=models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="profile"
+    )
+    first_name=models.CharField(max_length=60,blank=False, verbose_name="First Name")
+    last_name=models.CharField(max_length=100,blank=False, verbose_name="Last Name")
+    avatar=models.ImageField(upload_to='user/avatars/',blank=True, null= True)
+    gender=models.CharField(max_length=20,choices=Gender.choices,default=Gender.NOT_SPECIFIED)
+    bio=models.TextField(max_length=500,blank=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+    class Meta:
+        verbose_name = "profile"
+        verbose_name_plural="profiles"
