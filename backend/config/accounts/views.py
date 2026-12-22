@@ -1,9 +1,10 @@
 from django.shortcuts import render
 from django.contrib.auth import get_user_model
 from rest_framework.views import APIView, Response
-from rest_framework.permissions import AllowAny
-from accounts.serializers import requestOTPSerializer
-from accounts.models import OTP
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from accounts.serializers import UserProfileSerializer, requestOTPSerializer
+from rest_framework.generics import RetrieveUpdateAPIView
+from accounts.models import OTP, UserProfile
 from accounts.serializers import verifyOTPSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 # Create your views here.
@@ -58,3 +59,10 @@ class VerifyOTPView(APIView):
             'refresh': str(refresh),
             'access': str(refresh.access_token),
         })
+class UserProfileView(RetrieveUpdateAPIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = UserProfileSerializer
+
+    def get_object(self):
+        profile,created = UserProfile.objects.get_or_create(user=self.request.user)
+        return profile
