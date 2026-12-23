@@ -1,6 +1,7 @@
 import flet as ft
 
 from .catalog import BG, BORDER, DARK, GREEN, MUTED, PRODUCTS, PURPLE, WHITE, price_text
+from .account import show_account
 from .components import (
     build_benefits,
     build_category_section,
@@ -28,6 +29,7 @@ def main(page: ft.Page):
 
     cart = {}
     favorites = set()
+    account_session = {}
     selected_category = "همه محصولات"
     search_value = ""
 
@@ -118,6 +120,9 @@ def main(page: ft.Page):
     def show_current_favorites(event=None):
         show_favorites(page, favorites)
 
+    async def show_current_account(event=None):
+        await show_account(page, account_session)
+
     def browse_products(event=None):
         search_products("")
 
@@ -131,6 +136,7 @@ def main(page: ft.Page):
                     show_current_favorites,
                     show_current_cart,
                     search_products,
+                    show_current_account,
                 ),
                 ft.Container(
                     content=ft.Column(

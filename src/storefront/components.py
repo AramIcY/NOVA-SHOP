@@ -105,6 +105,7 @@ def build_header(
     on_show_favorites,
     on_show_cart,
     on_search,
+    on_show_account,
 ):
     logo = ft.Row(
         controls=[
@@ -115,7 +116,11 @@ def build_header(
     )
     actions = ft.Row(
         controls=[
-            ft.IconButton(icon=ft.Icons.PERSON_OUTLINE, tooltip="حساب کاربری"),
+            ft.IconButton(
+                icon=ft.Icons.PERSON_OUTLINE,
+                tooltip="ورود به حساب کاربری",
+                on_click=on_show_account,
+            ),
             ft.IconButton(
                 icon=ft.Icons.FAVORITE_BORDER,
                 tooltip="علاقه‌مندی‌ها",
